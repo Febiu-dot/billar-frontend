@@ -74,11 +74,29 @@ const CLUB_ABBR: Record<string, string> = {
   'CASA DEL BILLAR': 'CDB',
   'PIEDRA HONDA': 'PH',
   'LA SALA': 'LS',
+  'SAN BAUTISTA': 'SB',
+  FREPIBAR: 'FB',
+  'WILLY BILLAR CLUB': 'WBC',
+  'CENTRO DEMOCRATICO': 'CD',
+  'CENTRO UNION': 'CU',
+  'CLUB SAN JOSE': 'CSJ',
+  'LIBERTAD BILLAR CLUB': 'LBC',
+  'CLUB ROCHA BILLAR': 'CRB',
+  'CLUB URUGUAY RIVERA': 'CUR',
+  'CLUB CENTENARIO': 'CEN',
+  'CENTRO COMERCIAL': 'CC',
+  'LOMAS 3': 'L3',
+  'CLUB CARLITOS': 'CCA',
+  'ASOCIACION AGROPECUARIA': 'AA',
+  'LIGA SALTENA DE BILLAR': 'LSB',
 };
+
+// Compara sin tildes, sin mayúsculas y sin espacios de más
+const normClub = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
 
 export function playerName(p?: { firstName: string; lastName: string; club?: string }) {
   if (!p) return '-';
-  const abbr = p.club ? CLUB_ABBR[p.club.toUpperCase()] : null;
+  const abbr = p.club ? CLUB_ABBR[normClub(p.club)] : null;
   return abbr ? `${p.firstName} ${p.lastName} (${abbr})` : `${p.firstName} ${p.lastName}`;
 }
 

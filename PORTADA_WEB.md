@@ -136,3 +136,4 @@ Sitio público de la Federación de Billar del Uruguay, construido sobre el mism
 - 24/11/2026: regla de transmisiones: solo por código fijo de canal (UC…), un canal por mesa; el club prende el directo al iniciar los partidos. Sin enlaces de directo (no es operable). En el panel de la web se agregó «¿No se ve el video? Abrilo en YouTube» (youtube.com/channel/CODIGO/live).
 - 24/11/2026: el botón «Transmisiones en vivo» pasó a naranja (siempre), con punto parpadeante cuando hay directos.
 - 26/11/2026: vista pública de la app (/publico): botón naranja «Visitá la web de la FEBIU» arriba de todo, abre https://www.febiu.org/portada en una pestaña nueva.
+- 29/11/2026: app (playerName): agregadas siglas de 15 clubes (SB, FB, WBC, CD, CU, CSJ, LBC, CRB, CUR, CEN, CC, L3, CCA, AA, LSB); la comparación del club ahora ignora tildes, mayúsculas y espacios de más. 23 de Marzo y 25 de Mayo quedaron sin sigla a la espera de definición de Capo.
