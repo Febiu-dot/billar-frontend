@@ -89,6 +89,8 @@ const CLUB_ABBR: Record<string, string> = {
   'CLUB CARLITOS': 'CCA',
   'ASOCIACION AGROPECUARIA': 'AA',
   'LIGA SALTENA DE BILLAR': 'LSB',
+  '23 DE MARZO': 'MAR',
+  '25 DE MAYO': 'MAY',
 };
 
 // Compara sin tildes, sin mayúsculas y sin espacios de más
