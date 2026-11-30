@@ -318,6 +318,8 @@ export default function PortadaPage() {
             {verPanel || (verTx && !hayDirectos) ? 'Ocultar transmisiones ▴' : 'Transmisiones en vivo'}
           </button>
         </div>
+        {/* Cruce final del torneo elegido: aparece solo cuando el administrador lo publica */}
+        <div className="mb-6"><BracketsPublicados lista={publicadasPub.filter(p => p.tournamentId === torneoSel)} titulo={`Cruce final · ${torneoNombre || 'Torneo'}`} id="cruces-finales" /></div>
         {verTx && !hayDirectos && (
           <div id="panel-envivo" role="status" className="mb-5 rounded-xl border border-silver/35 bg-carbon-100 px-5 py-6 text-center">
             <p className="text-white text-xl md:text-2xl font-semibold">En este momento no hay transmisiones en vivo.</p>
@@ -443,7 +445,6 @@ export default function PortadaPage() {
             </div>
           ))}
         </div>
-        <BracketsPublicados lista={publicadasPub} id="cruces-finales" />
         {torneosPasados.length > 0 && (
           <div>
             <p className="text-sm font-semibold tracking-widest uppercase text-silver-dark mb-2">Torneos ya jugados</p>
