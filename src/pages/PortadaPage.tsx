@@ -55,6 +55,7 @@ export default function PortadaPage() {
   const [afSel, setAfSel] = useState<any | null>(null);
   const [busca, setBusca] = useState('');
   const [torneoSel, setTorneoSel] = useState<number | null>(null);
+  const [torneoTocado, setTorneoTocado] = useState(false); // el cruce final solo se ve cuando la persona elige el torneo
   const [enJuego, setEnJuego] = useState<any[]>([]);
   const [proximos, setProximos] = useState<any[]>([]);
   // Con una sede elegida se piden al servidor los partidos de esa sede (incluye los que aun no tienen mesa pero ya estan asignados a la sede o a su serie)
@@ -294,7 +295,7 @@ export default function PortadaPage() {
             {torneos.map(t => {
               const sel = t.id === torneoSel;
               return (
-                <button key={t.id} type="button" aria-pressed={sel} onClick={() => { setTorneoSel(t.id); setSedeSel(null); }}
+                <button key={t.id} type="button" aria-pressed={sel} onClick={() => { setTorneoSel(t.id); setTorneoTocado(true); setSedeSel(null); }}
                   className={`flex-1 basis-[220px] min-w-0 min-h-[64px] text-left px-4 py-3 rounded-xl border-[1.5px] ${sel ? 'border-orange bg-orange/10' : 'border-silver/30 bg-carbon-100'}`}>
                   <span className="block text-xs font-bold tracking-wider uppercase text-orange-light">{sel ? 'Viendo' : 'En juego'}</span>
                   <span className="block font-display font-bold text-xl md:text-2xl text-white leading-tight">{t.name}</span>
@@ -319,7 +320,7 @@ export default function PortadaPage() {
           </button>
         </div>
         {/* Cruce final del torneo elegido: aparece solo cuando el administrador lo publica */}
-        <div className="mb-6"><BracketsPublicados lista={publicadasPub.filter(p => p.tournamentId === torneoSel)} titulo={`Cruce final · ${torneoNombre || 'Torneo'}`} id="cruces-finales" /></div>
+        <div className="mb-6"><BracketsPublicados lista={torneoTocado ? publicadasPub.filter(p => p.tournamentId === torneoSel) : []} titulo={`Cruce final · ${torneoNombre || 'Torneo'}`} id="cruces-finales" /></div>
         {verTx && !hayDirectos && (
           <div id="panel-envivo" role="status" className="mb-5 rounded-xl border border-silver/35 bg-carbon-100 px-5 py-6 text-center">
             <p className="text-white text-xl md:text-2xl font-semibold">En este momento no hay transmisiones en vivo.</p>

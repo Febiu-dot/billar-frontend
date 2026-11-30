@@ -148,3 +148,4 @@ Sitio público de la Federación de Billar del Uruguay, construido sobre el mism
 - 29/11 (corrección): los cruces finales quedan SOLO en la web (/portada, «La temporada»); se quitaron de la app (vista pública). PUBLIC_BUILD: ...cruces-finales-2
 - 30/11 (cambio): el cruce final se ve DENTRO de cada torneo en la web: al elegir el torneo (ej. Circuitos FEBIU) aparece el bracket publicado de ese torneo, bajo el título. Ya no hay bloque general en «La temporada». PUBLIC_BUILD: ...cruces-finales-3
 - 30/11: «La temporada» → Nacionales pasa de «Próximamente» a «En juego ahora». PUBLIC_BUILD: ...cruces-finales-4
+- 30/11: el cruce final no se muestra al entrar; solo después de que la persona toca un torneo (torneoTocado). PUBLIC_BUILD: ...cruces-finales-5
