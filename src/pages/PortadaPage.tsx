@@ -435,7 +435,7 @@ export default function PortadaPage() {
         <div className="flex flex-wrap gap-4">
           {[
             { estado: 'En juego ahora', activo: true, titulo: 'Departamentales', sub: 'Todos los departamentos, circuito por circuito' },
-            { estado: 'Próximamente', activo: false, titulo: 'Nacionales', sub: 'Los mejores de cada departamento' },
+            { estado: 'En juego ahora', activo: true, titulo: 'Nacionales', sub: 'Los mejores de cada departamento' },
             { estado: PANAMERICANO_PROXIMO, activo: false, titulo: 'Panamericano', sub: 'Billar de todo el continente' },
           ].map(c => (
             <div key={c.titulo} className={`${card} flex-1 basis-[260px] min-w-0 p-5 flex flex-col gap-2 items-start`}>

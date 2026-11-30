@@ -1,4 +1,4 @@
-// PUBLIC_BUILD = pub-public-2026-11-22-cruces-finales-3
+// PUBLIC_BUILD = pub-public-2026-11-22-cruces-finales-4
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import { socket } from '../services/socket';
