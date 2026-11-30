@@ -151,3 +151,8 @@ Sitio público de la Federación de Billar del Uruguay, construido sobre el mism
 - 30/11: el cruce final no se muestra al entrar; solo después de que la persona toca un torneo (torneoTocado). PUBLIC_BUILD: ...cruces-finales-5
 - 30/11: la portada ya no deja ningún torneo elegido al entrar; partidos y cruce final se abren al tocar un torneo («Elegí un torneo para ver sus partidos.»). PUBLIC_BUILD: ...cruces-finales-6
 - 30/11: botón «Ocultar cruce final ▴ / Ver cruce final ▾» en el bloque de cruce final. PUBLIC_BUILD: ...cruces-finales-7
+
+### Cierre 30/11/2026 (00:30)
+- Hecho hoy: cruce final dentro de cada torneo en la web (con botón Ocultar/Ver), ningún torneo abierto al entrar, Nacionales «En juego ahora», estadísticas de visitas (hoja «Visitas web FEBIU 27-30 nov 2026»).
+- Visitas 27–30/11 (Vercel Analytics): ~780 visitantes; pico 28/11 (376 visitantes, 1.783 páginas vistas); web /portada 533 visitantes, app /publico 474; casi todo Uruguay y celular.
+- Pendiente mañana: ver el bracket real publicado en la web (Circuitos FEBIU); ¿Departamentales sigue «En juego ahora»?; Capolavoro mesa 1 (volver al código fijo) y mesa 2 (canal propio); permisos «Permitir la inserción» de los clubes; contacto sponsors (CONTACTO en portadaConfig.ts); teléfonos de sedes en la app; comparar visitas de la semana próxima.
