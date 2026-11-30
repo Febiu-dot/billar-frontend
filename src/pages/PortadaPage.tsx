@@ -160,12 +160,8 @@ export default function PortadaPage() {
     return () => { clearInterval(refresco); socket.off('transmision:updated', cargarTx); socket.off('match:updated', cargarPartidos); socket.off('table:updated', cargarPartidos); };
   }, []);
 
-  // Torneo por defecto: el que tiene partidos en juego; si no, el primero activo.
-  useEffect(() => {
-    if (torneoSel != null || torneos.length === 0) return;
-    const conJuego = enJuego.map(m => m?.phase?.circuit?.tournament?.id).find(id => torneos.some(t => t.id === id));
-    setTorneoSel(conJuego ?? torneos[0].id);
-  }, [torneos, enJuego, torneoSel]);
+  // Sin torneo elegido de entrada: la persona elige y recién ahí se abren los partidos y el cruce final.
+
 
   useEffect(() => {
     if (rankTorneo == null) return;
@@ -320,7 +316,7 @@ export default function PortadaPage() {
           </button>
         </div>
         {/* Cruce final del torneo elegido: aparece solo cuando el administrador lo publica */}
-        <div className="mb-6"><BracketsPublicados lista={torneoTocado ? publicadasPub.filter(p => p.tournamentId === torneoSel) : []} titulo={`Cruce final · ${torneoNombre || 'Torneo'}`} id="cruces-finales" /></div>
+        <div className="mb-6"><BracketsPublicados lista={publicadasPub.filter(p => p.tournamentId === torneoSel)} titulo={`Cruce final · ${torneoNombre || 'Torneo'}`} id="cruces-finales" /></div>
         {verTx && !hayDirectos && (
           <div id="panel-envivo" role="status" className="mb-5 rounded-xl border border-silver/35 bg-carbon-100 px-5 py-6 text-center">
             <p className="text-white text-xl md:text-2xl font-semibold">En este momento no hay transmisiones en vivo.</p>
@@ -398,6 +394,9 @@ export default function PortadaPage() {
           </div>
           )}
 
+          {torneoSel == null ? (
+            <p className={`text-silver-light text-lg ${verPanel ? '' : 'md:col-span-2'}`}>Elegí un torneo para ver sus partidos.</p>
+          ) : (
           <div className={verPanel ? 'w-full lg:flex-1 min-w-0 flex flex-col gap-4' : 'w-full grid md:grid-cols-2 gap-4 items-start'}>
             <div className={`${card} p-4`}>
               <h2 className="font-display font-bold uppercase tracking-wide text-white text-2xl mb-1">Partidos en juego</h2>
@@ -427,6 +426,7 @@ export default function PortadaPage() {
 
             <Link to="/publico" className={`min-h-[52px] flex items-center justify-center rounded-xl border border-silver/35 text-white font-semibold ${verPanel ? '' : 'md:col-span-2'}`}>Ver todos los partidos y resultados</Link>
           </div>
+          )}
         </div>
       </section>
 
