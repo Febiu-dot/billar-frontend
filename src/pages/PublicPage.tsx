@@ -1,5 +1,6 @@
-// PUBLIC_BUILD = pub-public-2026-11-22-siglas-clubes-3
+// PUBLIC_BUILD = pub-public-2026-11-22-cruces-finales-1
 import { useEffect, useState } from 'react';
+import { BracketsPublicados } from '../components/BracketsPublicados';
 import { api } from '../services/api';
 import { socket } from '../services/socket';
 import { Match, Table } from '../types';
@@ -629,6 +630,9 @@ export default function PublicPage() {
           </span>
           <span aria-hidden="true" className="text-2xl font-bold">→</span>
         </a>
+
+        {/* Cruces finales publicados: acceso directo, sin elegir torneo */}
+        <BracketsPublicados lista={publicaciones} />
 
         {/* Selector de torneo */}
         <section>

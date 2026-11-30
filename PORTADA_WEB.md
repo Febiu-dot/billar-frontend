@@ -139,3 +139,9 @@ Sitio público de la Federación de Billar del Uruguay, construido sobre el mism
 - 29/11/2026: app (playerName): agregadas siglas de 15 clubes (SB, FB, WBC, CD, CU, CSJ, LBC, CRB, CUR, CEN, CC, L3, CCA, AA, LSB); la comparación del club ahora ignora tildes, mayúsculas y espacios de más. 23 de Marzo y 25 de Mayo quedaron sin sigla a la espera de definición de Capo.
 - 29/11/2026: siglas 23 de Marzo = MAR y 25 de Mayo = MAY (para que no se confundan entre sí).
 - 29/11/2026: siglas corregidas a pedido de Capo: 23 de Marzo = 23MR y 25 de Mayo = 25MY.
+
+## 29/11/2026 — Cruces finales publicados en la web y en la app
+- Nuevo componente `BracketsPublicados`: muestra los brackets que el admin publica con «📢 Publicar en vista pública» (tipoFase con "bracket"), con miniatura, ampliar y descargar.
+- Web (/portada): sección «Cruces finales» dentro de «La temporada», aparece sola al publicar.
+- App (vista pública): bloque «Cruces finales» arriba, debajo de «Visitá la web de la FEBIU», sin elegir torneo.
+- PUBLIC_BUILD: pub-public-2026-11-22-cruces-finales-1

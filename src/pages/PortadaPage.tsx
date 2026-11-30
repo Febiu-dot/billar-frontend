@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import { socket } from '../services/socket';
 import { LoadingSpinner } from '../components/ui';
+import { BracketsPublicados } from '../components/BracketsPublicados';
 import { ENTREGAS, publicadas } from '../config/memorias';
 import { NOTAS as NOTAS_WEB, publicadasNotas } from '../config/notas';
 import { PANAMERICANO_2026 } from '../config/panamericano2026';
@@ -186,6 +187,8 @@ export default function PortadaPage() {
   useEffect(() => { api.get('/portada/jugadores').then(r => setJugadores(r.data ?? [])).catch(() => setJugadores([])); }, []);
   const [contactos, setContactos] = useState<{ nombre: string; direccion: string; ciudad: string; telefono: string }[]>([]);
   useEffect(() => { api.get('/portada/contactos').then(r => setContactos(r.data ?? [])).catch(() => setContactos([])); }, []);
+  const [publicadasPub, setPublicadasPub] = useState<any[]>([]);
+  useEffect(() => { api.get('/publicaciones-publicas').then(r => setPublicadasPub(r.data ?? [])).catch(() => setPublicadasPub([])); }, []);
   const quitar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   // Une cada club con su sede por nombre (sin tildes, espacios ni signos; uno contenido en el otro).
   const clave = (t: string) => quitar(t).replace(/[^a-z0-9]/g, '');
@@ -440,6 +443,7 @@ export default function PortadaPage() {
             </div>
           ))}
         </div>
+        <BracketsPublicados lista={publicadasPub} id="cruces-finales" />
         {torneosPasados.length > 0 && (
           <div>
             <p className="text-sm font-semibold tracking-widest uppercase text-silver-dark mb-2">Torneos ya jugados</p>
