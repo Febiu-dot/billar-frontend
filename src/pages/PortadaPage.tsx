@@ -285,7 +285,10 @@ export default function PortadaPage() {
 
       {/* Elegir que ver: torneo, sede y categoria. Lo primero que busca el visitante */}
       <section id="torneos" style={{ scrollMarginTop: 120 }} aria-labelledby="torneos-t" className="max-w-6xl mx-auto px-4 pt-6 flex flex-col gap-4">
-        <h2 id="torneos-t" className="text-xs font-semibold tracking-widest uppercase text-silver-dark">Elegí el torneo</h2>
+        <div>
+          <h1 id="torneos-t" className="font-display font-extrabold uppercase tracking-wide text-white text-3xl md:text-5xl leading-tight">Torneos FEBIU</h1>
+          <p className="mt-1 text-silver-light text-lg">Elegí un torneo para ver sus partidos.</p>
+        </div>
         {torneos.length === 0 ? <p className="text-silver-dark">No hay torneos en juego en este momento.</p> : (
           <div role="group" aria-label="Torneo" className="flex flex-wrap gap-3">
             {torneos.map(t => {
@@ -306,7 +309,7 @@ export default function PortadaPage() {
       <section id="en-vivo" style={{ scrollMarginTop: 120 }} aria-labelledby="envivo" className="max-w-6xl mx-auto px-4 pt-5 pb-10">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
           <div className="min-w-0">
-            <h1 id="envivo" className="font-display font-extrabold uppercase tracking-wide text-white text-3xl md:text-5xl leading-tight">{torneoNombre || 'Torneos FEBIU'}</h1>
+            {torneoNombre && <h2 id="envivo" className="font-display font-extrabold uppercase tracking-wide text-white text-3xl md:text-5xl leading-tight">{torneoNombre}</h2>}
             {hayDirectos && !verPanel && <p className="mt-1 text-silver-light">Hay {txs.length === 1 ? 'una transmisión' : `${txs.length} transmisiones`} en vivo ahora.</p>}
           </div>
           <button type="button" aria-expanded={verPanel || (verTx && !hayDirectos)} aria-controls="panel-envivo" onClick={() => setVerTx(v => !v)}
@@ -394,9 +397,7 @@ export default function PortadaPage() {
           </div>
           )}
 
-          {torneoSel == null ? (
-            <p className={`text-silver-light text-lg ${verPanel ? '' : 'md:col-span-2'}`}>Elegí un torneo para ver sus partidos.</p>
-          ) : (
+          {torneoSel != null && (
           <div className={verPanel ? 'w-full lg:flex-1 min-w-0 flex flex-col gap-4' : 'w-full grid md:grid-cols-2 gap-4 items-start'}>
             <div className={`${card} p-4`}>
               <h2 className="font-display font-bold uppercase tracking-wide text-white text-2xl mb-1">Partidos en juego</h2>
