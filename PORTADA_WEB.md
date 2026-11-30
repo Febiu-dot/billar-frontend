@@ -145,3 +145,4 @@ Sitio público de la Federación de Billar del Uruguay, construido sobre el mism
 - Web (/portada): sección «Cruces finales» dentro de «La temporada», aparece sola al publicar.
 - App (vista pública): bloque «Cruces finales» arriba, debajo de «Visitá la web de la FEBIU», sin elegir torneo.
 - PUBLIC_BUILD: pub-public-2026-11-22-cruces-finales-1
+- 29/11 (corrección): los cruces finales quedan SOLO en la web (/portada, «La temporada»); se quitaron de la app (vista pública). PUBLIC_BUILD: ...cruces-finales-2
