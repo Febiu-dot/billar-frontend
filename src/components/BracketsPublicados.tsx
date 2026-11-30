@@ -9,14 +9,21 @@ export function esBracketPublicado(p: any) {
 
 export function BracketsPublicados({ lista, titulo = 'Cruces finales', id }: { lista: any[]; titulo?: string; id?: string }) {
   const [abierta, setAbierta] = useState<any | null>(null);
+  const [visible, setVisible] = useState(true);
   const base = (api.defaults.baseURL ?? '').replace(/\/$/, '');
   const url = (p: any) => `${base}/publicaciones-publicas/${p.id}/imagen?v=${new Date(p.updatedAt).getTime()}`;
   const brackets = (lista ?? []).filter(esBracketPublicado);
   if (brackets.length === 0) return null;
   return (
     <section id={id} aria-label={titulo} style={{ scrollMarginTop: 120 }} className="flex flex-col gap-3">
-      <h2 className="font-display font-bold text-2xl text-white uppercase tracking-wide">🏆 {titulo}</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-display font-bold text-2xl text-white uppercase tracking-wide">🏆 {titulo}</h2>
+        <button type="button" aria-expanded={visible} onClick={() => setVisible(v => !v)}
+          className="min-h-[48px] px-5 rounded-xl border-[1.5px] border-silver/40 text-white font-semibold bg-carbon-100">
+          {visible ? 'Ocultar cruce final ▴' : 'Ver cruce final ▾'}
+        </button>
+      </div>
+      {visible && <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {brackets.map(p => (
           <button key={p.id} type="button" onClick={() => setAbierta(p)} className="text-left rounded-xl overflow-hidden border border-orange/50 bg-carbon-50">
             <img src={url(p)} alt={p.titulo} loading="lazy" className="w-full h-auto block" />
@@ -27,7 +34,7 @@ export function BracketsPublicados({ lista, titulo = 'Cruces finales', id }: { l
             </div>
           </button>
         ))}
-      </div>
+      </div>}
       {abierta && (
         <div className="fixed inset-0 z-50 bg-black/90 overflow-auto" onClick={() => setAbierta(null)}>
           <div className="min-h-full flex flex-col items-center p-3" onClick={e => e.stopPropagation()}>
