@@ -29,7 +29,7 @@ El diseño de la entrega N.º 1 es la plantilla oficial. No se cambia entrega a 
 - Se anula la gestión de permiso ante la IMM por la foto del Café Independencia: no hace falta, la foto está bajo CC0 1.0 (CdF, archivo 0574FMHB). Ver verificación más arriba.
 - Mapa de espacios para auspiciantes (artefacto de diseño) creado; la presentación de venta va después de su aprobación.
 
-## 15/12/2026 - Entrega N.º 2 (borrador)
+## 15/12/2026 - Entrega N.º 2 (PUBLICADA el 15/12/2026)
 - «Los grandes maestros de los antiguos cafés». Texto de Capo/ChatGPT cargado sin cambios de contenido. Vista previa: /portada/memorias/2?borrador=1.
 - Imagen principal: recreación artística con IA (sepia) con su pie de foto. No se reutilizaron las fotos de la N.º 1.
 - Recorte de Ahora y portada del libro de Patrón: NO incluidos (sin autorización / sin imagen auténtica); solo enlaces y referencia bibliográfica.
