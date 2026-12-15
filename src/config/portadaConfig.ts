@@ -30,8 +30,9 @@ export const CANAL_YOUTUBE_URL = '';
 
 // Datos de contacto para auspiciantes. Vacios = no se muestra el boton.
 export const CONTACTO = {
-  email: '',
-  whatsapp: '', // solo numeros con codigo de pais, ej: 59899123456
+  email: 'febiucontacto@gmail.com',
+  whatsapp: '59899734329', // solo numeros con codigo de pais, ej: 59899123456
+  telefonoMostrar: '+598 99 734 329', // como se ve en el pie de la web (tiene WhatsApp)
 };
 
 export const TRANSMISION_PRESENTADA_POR: Auspiciante | null = null;

@@ -842,6 +842,24 @@ export default function PortadaPage() {
             {CANAL_YOUTUBE_URL && <a href={CANAL_YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className={btnNav}>YouTube</a>}
           </nav>
         </div>
+        {(CONTACTO.whatsapp || CONTACTO.email) && (
+          <div className="max-w-6xl mx-auto px-4 pb-7 -mt-2 flex flex-wrap items-center gap-x-6 gap-y-1">
+            <span className="text-sm font-semibold tracking-widest uppercase text-silver-dark">Contacto</span>
+            {CONTACTO.whatsapp && (
+              <a href={`tel:+${CONTACTO.whatsapp}`} className="min-h-[44px] inline-flex items-center gap-2 text-white font-semibold hover:text-orange-light">
+                <span aria-hidden="true">📞</span> {CONTACTO.telefonoMostrar || `+${CONTACTO.whatsapp}`}
+              </a>
+            )}
+            {CONTACTO.whatsapp && (
+              <a href={`https://wa.me/${CONTACTO.whatsapp}`} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center text-silver-light underline hover:text-orange-light">Escribir por WhatsApp</a>
+            )}
+            {CONTACTO.email && (
+              <a href={`mailto:${CONTACTO.email}`} className="min-h-[44px] inline-flex items-center gap-2 text-white font-semibold hover:text-orange-light break-all">
+                <span aria-hidden="true">✉</span> {CONTACTO.email}
+              </a>
+            )}
+          </div>
+        )}
       </footer>
     </div>
   );
