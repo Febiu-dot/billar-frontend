@@ -100,6 +100,7 @@ function Indice() {
 function Pieza({ b }: { b: Bloque }) {
   if (b.t === 'h2') return <h2 className="font-serif text-[1.6rem] md:text-[2.1rem] leading-snug text-[#173d32] mt-12 mb-4">{b.texto}</h2>;
   if (b.t === 'cita') return <blockquote className="border-l-4 border-[#b58c4a] my-8 py-2 pl-6 text-xl md:text-2xl text-[#173d32]"><Texto s={b.texto} /></blockquote>;
+  if (b.t === 'enlace') return <p className="mb-6 font-sans text-base"><a href={b.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] text-[#175543] underline font-semibold break-words">{b.etiqueta} ↗</a></p>;
   if (b.t === 'fig') return (
     <figure className="my-8 -mx-2 sm:mx-0">
       <img src={b.src} alt={b.alt} loading="lazy" className="w-full block max-h-[660px] object-contain bg-[#e5e0d5]" />

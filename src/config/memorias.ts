@@ -11,6 +11,7 @@ export type Bloque =
   | { t: 'p'; texto: string; inicial?: boolean }
   | { t: 'h2'; texto: string }
   | { t: 'cita'; texto: string }
+  | { t: 'enlace'; url: string; etiqueta: string }
   | { t: 'fig'; src: string; alt: string; pie: string };
 
 export interface Fuente { texto: string; enlace?: { url: string; etiqueta: string } }
@@ -86,6 +87,66 @@ export const ENTREGAS: Entrega[] = [
       'La entrega sigue en borrador hasta autorización expresa. La imagen para compartir en redes es la del Café Independencia (compartir.imagenAutorizada = true, CC0 1.0 verificada).',
     ],
     proxima: 'Los grandes maestros de los antiguos cafés: protagonistas y recuerdos de los primeros años del billar uruguayo.',
+  },
+  {
+    numero: 2,
+    estado: 'borrador',
+    fecha: null,
+    titulo: 'Los grandes maestros de los antiguos cafés',
+    bajada: 'El Mellao, El Tito y don Gregorio De Paulo: tres nombres que nos acercan a los primeros tiempos del billar uruguayo, cuando el talento y la destreza se ponían a prueba alrededor de las mesas de los cafés montevideanos.',
+    resumen: 'Segunda entrega de Memorias del Billar Uruguayo: El Mellao, El Tito y don Gregorio De Paulo, tres grandes maestros de los antiguos cafés montevideanos.',
+    portada: '/memorias/02/recreacion-salon.jpg',
+    portadaAlt: 'Recreación artística en sepia de un salón de billar de principios del siglo XX: un jugador se inclina sobre la mesa y varios hombres lo observan',
+    cuerpo: [
+      { t: 'fig', src: '/memorias/02/recreacion-salon.jpg', alt: 'Recreación artística en sepia de un salón de billar de principios del siglo XX: un jugador se inclina sobre la mesa y varios hombres lo observan',
+        pie: 'Recreación artística mediante inteligencia artificial del ambiente de los salones de billar de principios del siglo XX. No corresponde a una fotografía original ni representa a los protagonistas identificados en esta nota.' },
+      { t: 'p', inicial: true, texto: 'Mucho antes de que nuestro deporte contara con una organización federativa, el billar ya formaba parte de la vida social de Montevideo.' },
+      { t: 'p', texto: 'En nuestra primera entrega recorrimos algunos de los establecimientos que marcaron sus comienzos. Hoy queremos detenernos en sus protagonistas: aquellos jugadores que, con su habilidad y personalidad, dejaron una huella en la memoria de los aficionados.' },
+      { t: 'p', texto: 'Gracias a los testimonios recogidos por el escritor uruguayo Juan Carlos Patrón y recuperados posteriormente por la prensa nacional, podemos acercarnos a las historias de tres grandes exponentes de aquellos tiempos.' },
+      { t: 'h2', texto: 'El Mellao y El Tito: maestros de la carambola' },
+      { t: 'p', texto: 'A comienzos del siglo XX, dos jugadores conocidos popularmente como El Mellao y El Tito sobresalían por su dominio de la carambola.' },
+      { t: 'p', texto: 'Su nivel de juego era tan elevado que resultaba difícil encontrar adversarios capaces de competir con ellos en igualdad de condiciones. Para equilibrar las partidas, concedían ventajas a sus oponentes.' },
+      { t: 'p', texto: 'Desconocemos todavía sus nombres completos, sus fechas de nacimiento y buena parte de sus trayectorias. Sin embargo, el hecho de que sus apodos hayan perdurado en las crónicas históricas constituye un testimonio del reconocimiento que alcanzaron entre sus contemporáneos.' },
+      { t: 'h2', texto: 'Don Gregorio De Paulo: el maestro del casín' },
+      { t: 'p', texto: 'Otra figura destacada fue don Gregorio De Paulo, recordado por su extraordinaria habilidad en el casín.' },
+      { t: 'p', texto: 'Entre las anécdotas recogidas por Juan Carlos Patrón se encuentra una particularmente llamativa: De Paulo podía disputar partidas utilizando únicamente su brazo derecho, mientras mantenía la mano izquierda dentro del bolsillo de su saco.' },
+      { t: 'p', texto: 'También era capaz de conceder ventajas a sus adversarios, demostrando un notable dominio técnico del juego.' },
+      { t: 'p', texto: 'Más de un siglo después, estos testimonios nos permiten reconocer la importancia que ya tenían la precisión, el control y la destreza en el billar de aquellos años.' },
+      { t: 'h2', texto: 'Cuando los cafés eran escuelas de billar' },
+      { t: 'p', texto: 'En una época anterior a las estructuras deportivas que conocemos actualmente, los cafés constituían espacios de encuentro y transmisión de conocimientos.' },
+      { t: 'p', texto: 'La observación de los jugadores más experimentados, el intercambio de experiencias y la práctica eran parte de una cultura que fue construyendo las bases de nuestro deporte.' },
+      { t: 'p', texto: 'Aquellos maestros representan una generación de billaristas cuya historia todavía tiene mucho por descubrir.' },
+      { t: 'h2', texto: 'Un testimonio recuperado en 1972' },
+      { t: 'p', texto: 'El 8 de octubre de 1972, la revista dominical del diario *Ahora* publicó un reportaje titulado «El billar: donde la carambola no es casual».' },
+      { t: 'p', texto: 'En su apartado dedicado al billar uruguayo, el artículo recuperó los recuerdos de Juan Carlos Patrón, contenidos en su obra «Goes y el viejo café Vaccaro».' },
+      { t: 'p', texto: 'Este documento constituye una valiosa referencia para conocer a los protagonistas de aquella etapa y comprender los antecedentes de la posterior organización del billar federado.' },
+      { t: 'enlace', url: 'https://sitiosdememoria.uy/sites/default/files/2025-07/10/ahora.-revista-de-los-domingos_n16_f8-10-1972.pdf#page=23', etiqueta: 'Ver el documento original: revista de los domingos del diario Ahora, 8 de octubre de 1972 (página 23)' },
+      { t: 'h2', texto: 'Preservar nuestra historia' },
+      { t: 'p', texto: 'Desde la Federación de Billar del Uruguay entendemos que conocer nuestro pasado es también una manera de fortalecer nuestro presente y construir nuestro futuro.' },
+      { t: 'p', texto: 'La recuperación de nombres, fotografías, documentos y testimonios forma parte del compromiso institucional de preservar la memoria de nuestro deporte.' },
+      { t: 'p', texto: 'Invitamos a todos aquellos que posean materiales históricos relacionados con el billar uruguayo a compartirlos con nuestra Federación.' },
+      { t: 'p', texto: 'Cada documento recuperado es una página de nuestra historia que podremos transmitir a las futuras generaciones.' },
+    ],
+    fuentes: [
+      { texto: '**Revista dominical del diario *Ahora*,** 8 de octubre de 1972. «El billar: donde la carambola no es casual», apartado «El billar en el Uruguay». Documento digitalizado.',
+        enlace: { url: 'https://sitiosdememoria.uy/sites/default/files/2025-07/10/ahora.-revista-de-los-domingos_n16_f8-10-1972.pdf#page=23', etiqueta: 'Consultar el documento digitalizado' } },
+      { texto: '**Juan Carlos Patrón,** «Goes y el viejo café Vaccaro». Obra citada en el reportaje de *Ahora*. Referencia bibliográfica.',
+        enlace: { url: 'https://pmb.parlamento.gub.uy/pmb/opac_css/index.php?id=82676&lvl=categ_see', etiqueta: 'Ver la referencia bibliográfica' } },
+      { texto: '**Imagen:** recreación artística generada mediante inteligencia artificial; no es una fotografía original ni representa a personas identificadas en la nota.' },
+    ],
+    compartir: {
+      descripcion: 'El Mellao, El Tito y don Gregorio De Paulo: tres nombres que nos acercan a los primeros tiempos del billar uruguayo en los cafés montevideanos.',
+      imagen: '/memorias/02/recreacion-salon.jpg',
+      imagenAutorizada: true, // imagen propia de FEBIU (recreación con IA), sin terceros
+    },
+    registroInterno: [
+      'Texto e indicaciones recibidos de Capo el 15/12/2026 (borrador preparado con ChatGPT). Texto cargado tal cual; contenido histórico sin modificar.',
+      'Imagen principal: recreación artística con IA, ya en tratamiento sepia, aportada por Capo. Lleva el pie de foto indicado. No se reutilizaron las fotos del Café Independencia ni del Café Vaccaro de la entrega N.º 1.',
+      'Recorte de la revista Ahora: NO incluido (no hay autorización para reproducirlo); solo el enlace al facsímil digitalizado (sitiosdememoria.uy, página 23). Si se obtiene permiso, sumarlo en la sección «Un testimonio recuperado en 1972».',
+      'Portada del libro de Juan Carlos Patrón «Goes y el viejo café Vaccaro»: NO incluida (no se dispone de una imagen auténtica y apta). Solo la referencia bibliográfica del Parlamento.',
+      'Entrega en borrador hasta aprobación definitiva de FEBIU. Vista previa: /portada/memorias/2?borrador=1.',
+    ],
+    proxima: '1936: el nacimiento del billar federado en Uruguay. Un recorrido por los pioneros de la organización institucional de nuestro deporte.',
   },
 ];
 
