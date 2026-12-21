@@ -48,7 +48,7 @@ export const NOTAS: NotaItem[] = [];
 
 export const PANAMERICANO_PROXIMO = 'Julio 2027';
 // Confirmado por la UMB (noticia del 24/11/2026): Uruguay sede del Mundial, del 4 al 7 de noviembre de 2027.
-export const MUNDIAL = { fecha: 'Del 4 al 7 de noviembre de 2027', sede: 'Uruguay', cortaFecha: '4 al 7 de noviembre de 2027' };
+export const MUNDIAL = { fecha: 'Del 4 al 7 de noviembre de 2027', sede: 'Uruguay', lugar: 'Liga de Fomento de Atlántida, Canelones', cortaFecha: '4 al 7 de noviembre de 2027' };
 
 // Saludo temporal que se muestra arriba de todo en la portada (centrado). Para sacarlo: poner SALUDO_TEMPORAL = null.
 export const SALUDO_TEMPORAL: { imagen: string; alt: string } | null = {

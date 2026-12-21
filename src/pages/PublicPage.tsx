@@ -1,4 +1,4 @@
-// PUBLIC_BUILD = pub-public-2026-12-21-saludo-1
+// PUBLIC_BUILD = pub-public-2026-12-21-mundial-sede-1
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import { socket } from '../services/socket';

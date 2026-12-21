@@ -285,7 +285,7 @@ export default function PortadaPage() {
           <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="text-[11px] font-bold tracking-[0.14em] uppercase bg-orange text-carbon rounded-full px-2.5 py-1">Confirmado por la UMB</span>
             <span className="font-display font-extrabold uppercase text-white text-xl md:text-2xl leading-tight">Uruguay será sede del Mundial de Billar</span>
-            <span className="text-silver-light text-base md:text-lg">{MUNDIAL.cortaFecha} · <span className="underline text-orange-light font-semibold">Ver más</span></span>
+            <span className="text-silver-light text-base md:text-lg">{MUNDIAL.cortaFecha} · {MUNDIAL.lugar} · <span className="underline text-orange-light font-semibold">Ver más</span></span>
           </span>
         </a>
       </div>
@@ -828,8 +828,9 @@ export default function PortadaPage() {
           <span className="text-xs font-semibold tracking-[0.12em] uppercase text-orange-light">Confirmado por la UMB · Uruguay, país sede</span>
           <h2 id="mundial-t" className="font-display font-extrabold uppercase text-white text-5xl md:text-7xl leading-[0.98]">Mundial de Billar 2027</h2>
           <p className="font-display font-bold text-orange-light text-3xl md:text-5xl leading-tight">{MUNDIAL.fecha}</p>
+          <p className="text-xl md:text-2xl font-semibold text-white"><span aria-hidden="true">📍 </span>Sede: {MUNDIAL.lugar}</p>
           <p className="text-lg text-silver-light max-w-3xl">La Unión Mundial de Billar (UMB) confirmó a Uruguay como sede del Campeonato Mundial. Cuatro días con los mejores billaristas del mundo, en nuestro país: una oportunidad única para que tu marca esté presente.</p>
-          {hrefMundial && <a href={hrefMundial} target="_blank" rel="noopener noreferrer" className="mt-2 min-h-[52px] inline-flex items-center justify-center px-7 rounded-xl bg-orange text-carbon font-bold text-lg">Quiero ser sponsor del Mundial</a>}
+          {hrefMundial && <a href={hrefMundial} target="_blank" rel="noopener noreferrer" className="mt-2 min-h-[52px] inline-flex items-center justify-center text-center px-7 py-2 rounded-xl bg-orange text-carbon font-bold text-lg">Quiero ser sponsor del Mundial</a>}
         </div>
       </section>
 
