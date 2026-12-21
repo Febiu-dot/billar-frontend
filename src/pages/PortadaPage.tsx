@@ -8,7 +8,7 @@ import { ENTREGAS, publicadas } from '../config/memorias';
 import { NOTAS as NOTAS_WEB, publicadasNotas } from '../config/notas';
 import { PANAMERICANO_2026 } from '../config/panamericano2026';
 import {
-  YOUTUBE_EMBED_URL, CANAL_YOUTUBE_URL, CONTACTO, TRANSMISION_PRESENTADA_POR,
+  YOUTUBE_EMBED_URL, CANAL_YOUTUBE_URL, CONTACTO, SALUDO_TEMPORAL, TRANSMISION_PRESENTADA_POR,
   AUSPICIANTE_PRINCIPAL, AUSPICIANTE_ARCHIVO, AUSPICIANTES_OFICIALES, VIDEOS, NOTAS,
   PANAMERICANO_PROXIMO, MUNDIAL, Auspiciante,
 } from '../config/portadaConfig';
@@ -262,6 +262,13 @@ export default function PortadaPage() {
           </nav>
         </div>
       </header>
+
+      {/* Saludo temporal (se saca poniendo SALUDO_TEMPORAL = null en portadaConfig.ts) */}
+      {SALUDO_TEMPORAL && (
+        <section aria-label="Saludo de fin de año" className="max-w-2xl mx-auto px-4 pt-6">
+          <img src={SALUDO_TEMPORAL.imagen} alt={SALUDO_TEMPORAL.alt} width={1254} height={1254} className="w-full h-auto rounded-2xl border border-silver/15 shadow-2xl" />
+        </section>
+      )}
       {/* Espacio 1: auspiciante principal, enseguida del encabezado (lo primero que ve el visitante) */}
       {(AUSPICIANTE_PRINCIPAL || vistaPrevia) && (
         <section aria-label="Auspiciante principal" className="max-w-6xl mx-auto px-4 pt-4">

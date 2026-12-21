@@ -49,3 +49,9 @@ export const NOTAS: NotaItem[] = [];
 export const PANAMERICANO_PROXIMO = 'Julio 2027';
 // Confirmado por la UMB (noticia del 24/11/2026): Uruguay sede del Mundial, del 4 al 7 de noviembre de 2027.
 export const MUNDIAL = { fecha: 'Del 4 al 7 de noviembre de 2027', sede: 'Uruguay', cortaFecha: '4 al 7 de noviembre de 2027' };
+
+// Saludo temporal que se muestra arriba de todo en la portada (centrado). Para sacarlo: poner SALUDO_TEMPORAL = null.
+export const SALUDO_TEMPORAL: { imagen: string; alt: string } | null = {
+  imagen: '/saludos/felices-fiestas-2026.jpg',
+  alt: 'Felices Fiestas. La Federación de Billar del Uruguay agradece a toda la comunidad del billar el compromiso, la pasión y el constante apoyo. 2027, un año muy especial para FEBIU: Uruguay será sede del Mundial de Billar.',
+};
